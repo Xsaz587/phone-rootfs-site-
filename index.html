@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#0a0c11;--fg:#eef1f8;--mut:#9aa3b8;--ac:#9dbbff;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.14);--hl:rgba(255,255,255,.22);--sh:rgba(0,0,0,.45);--b1:#3f5efb;--b2:#9b5de5;--b3:#00bbf9;--ink:#0a0c11}
 [data-theme=light]{--bg:#eceff5;--fg:#141824;--mut:#5d667c;--ac:#2f5bea;--g:rgba(255,255,255,.55);--gb:rgba(255,255,255,.85);--hl:#fff;--sh:rgba(40,55,100,.18);--b1:#8fb0ff;--b2:#d9b8ff;--b3:#9fe3ff;--ink:#fff}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;overflow-x:hidden;transition:background .7s,color .7s}
 .theming *{transition:background-color .6s,color .6s,border-color .6s}
 a{color:inherit;text-decoration:none}
@@ -27,9 +27,9 @@ a{color:inherit;text-decoration:none}
 #theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--g);color:var(--fg);font-size:1.05rem;cursor:pointer}
 section{padding:96px 6vw;max-width:1150px;margin:auto}
 h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:300;text-align:center;margin-bottom:46px;letter-spacing:.5px}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:120px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding-top:120px}
 .badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--gb);background:var(--g);color:var(--mut);font-size:.82rem;margin-bottom:22px}
-h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:200;line-height:1.05;letter-spacing:1px}h1 b{font-weight:600}
+h1{text-wrap:balance;font-size:clamp(2.4rem,5.2vw,4.8rem);font-weight:200;line-height:1.05;letter-spacing:1px}h1 b{font-weight:600}
 .sub{color:var(--mut);font-size:1.15rem;margin:18px 0 34px;max-width:480px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:16px;font-weight:600;border:1px solid var(--gb);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s!important}
@@ -38,7 +38,12 @@ h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:200;line-height:1.05;letter-sp
 .scene{position:relative;width:260px;height:500px;transform-style:preserve-3d}
 .slab{position:absolute;inset:0;border-radius:44px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .slab .bar{height:10px;border-radius:6px;background:var(--gb)}.slab .bar.s{width:60%}
-.slab .tile{flex:1;border-radius:26px;background:linear-gradient(160deg,var(--b1),var(--b2));opacity:.55}
+.slab .tile{flex:1;border-radius:26px;position:relative;overflow:hidden;display:grid;place-items:center;perspective:500px}
+.slab .tile::before{content:"";position:absolute;inset:0;background:#000}
+.tile>*{position:relative}
+.tile .lg{grid-area:1/1;width:56%;aspect-ratio:1;color:#fff;opacity:0;transform:scale(.7) rotateY(-80deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)!important}
+.tile .lg.on{opacity:1;transform:none}
+.tile .cap{grid-area:1/1;align-self:end;justify-self:center;margin-bottom:14px;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:#fff;opacity:.75}
 .float{position:absolute;left:var(--x);top:var(--y);transform:translate3d(0,0,var(--z));animation:bob 6s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes bob{50%{transform:translate3d(0,-14px,var(--z))}}
 .chip{padding:12px 18px;font-size:.9rem;white-space:nowrap}
@@ -84,9 +89,6 @@ table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px 
 #geo{position:fixed;inset:0;z-index:-1;pointer-events:none;perspective:1200px;overflow:hidden;contain:layout paint}
 .shape{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
 .lay{position:absolute;left:50%;top:50%}.lay svg{width:100%;height:100%;display:block;overflow:visible}
-.caustics{position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.3;will-change:transform;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -18 0 0 0 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");background-size:600px;animation:caus 34s ease-in-out infinite alternate}
-.caustics.b{display:none}
-@keyframes caus{to{transform:translate(6%,4%)}}
 section.pane{margin:34px auto;padding:72px 5vw;width:calc(100% - 28px);max-width:1180px;border-radius:40px;background:linear-gradient(135deg,var(--g),rgba(255,255,255,.015));border:1px solid var(--gb);backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 1px 0 var(--hl),inset 0 -30px 60px rgba(255,255,255,.03),0 30px 80px var(--sh)}
 .pane .glass,.pane .panels,.pane .tab{backdrop-filter:none;-webkit-backdrop-filter:none}
 .pane .glass{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
@@ -101,16 +103,39 @@ section.pane{margin:34px auto;padding:72px 5vw;width:calc(100% - 28px);max-width
 section.pane{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 var(--hl),0 16px 40px var(--sh)}
 .glass::after,.glass::before{display:none}
 .lens{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}.lens.sm{display:none}
-.caustics{display:none}
 .blobs i{animation:none}
 }
+/* ---- заголовок: настройки ---- */
+:root{--h1-weight:200;--h1-accent-weight:600;--h1-accent-from:var(--fg);--h1-accent-to:var(--ac)}
+h1.hl{font-weight:var(--h1-weight)}
+.hl .w{display:inline-block;animation:wordIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.09s + .1s);transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}
+.hl .acc{font-weight:var(--h1-accent-weight);background:linear-gradient(100deg,var(--h1-accent-from),var(--h1-accent-to));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(hover:hover){.hl .w:hover{transform:translateY(-6px)}}
+@keyframes wordIn{from{opacity:0;transform:translateY(26px)}}
+/* плавный свет от курсора во всех стеклянных разделах */
+.pane{--lit:0}
+.pane .glass::before,.panels::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,calc(.1*var(--lit))),transparent 62%)}
+.panels{position:relative}
+section.pane{background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,calc(.04*var(--lit))),transparent 60%),linear-gradient(135deg,var(--g),rgba(255,255,255,.015))}
+/* ---- эффект «смотришь сквозь воду» (как в CS2): размытие, лёгкая голубая дымка и волнистое искажение ---- */
+:root{--wt:rgba(80,160,220,.07)}
+[data-theme=light]{--wt:rgba(90,170,230,.09)}
+section.pane{background:radial-gradient(560px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,calc(.04*var(--lit))),transparent 60%),linear-gradient(180deg,var(--wt),transparent 70%),linear-gradient(135deg,var(--g),rgba(255,255,255,.015))}
+@supports (backdrop-filter:url(#water)){@media(hover:hover) and (pointer:fine){
+section.pane{backdrop-filter:url(#water) blur(20px) saturate(1.5);-webkit-backdrop-filter:url(#water) blur(20px) saturate(1.5)}
+.nav.glass,.slab.glass,.chip.glass{backdrop-filter:url(#water) blur(14px) saturate(1.4);-webkit-backdrop-filter:url(#water) blur(14px) saturate(1.4)}}}
+/* ---- Liquid Glass: блик по краю и объём ---- */
+.lq{box-shadow:inset 1.5px 1.5px 1px rgba(255,255,255,.6),inset -1px -1px 1px rgba(255,255,255,.2),inset 0 0 22px rgba(255,255,255,.09),0 16px 40px var(--sh)!important}
+.lens.lq{box-shadow:inset 2px 2px 2px rgba(255,255,255,.7),inset -2px -2px 3px rgba(255,255,255,.25),inset 0 0 30px rgba(255,255,255,.12),0 20px 40px var(--sh)!important}
+.badge{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.warn-note{padding:10px 14px;border-radius:12px;border:1px solid #d99a1c;background:rgba(217,154,28,.09);color:#d99a1c;font-size:.85rem;line-height:1.45}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><filter id="ref" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".010 .018" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="16s" values=".010 .018;.018 .010;.010 .018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute"><filter id="ref" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".010 .018" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="16s" values=".010 .018;.018 .010;.010 .018" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="water" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".007 .013" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="blobs"><i></i><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.29 7.36A9 9 0 0 1 11.84 3.00M19.87 7.64A9 9 0 0 1 19.87 16.36M11.84 21.00A9 9 0 0 1 4.29 16.64"/><circle cx="3.00" cy="12.00" r="2.2" fill="currentColor"/><circle cx="16.50" cy="4.21" r="2.2" fill="currentColor"/><circle cx="16.50" cy="19.79" r="2.2" fill="currentColor"/></symbol><symbol id="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.8 10.8 L12.0 10.6 L12.3 10.4 L12.7 10.4 L13.0 10.4 L13.4 10.5 L13.8 10.7 L14.2 11.0 L14.5 11.3 L14.7 11.8 L14.8 12.3 L14.9 12.9 L14.8 13.4 L14.6 14.0 L14.3 14.6 L13.9 15.1 L13.3 15.5 L12.7 15.8 L12.0 16.0 L11.2 16.1 L10.5 16.0 L9.7 15.8 L8.9 15.4 L8.3 14.9 L7.7 14.2 L7.2 13.4 L6.9 12.5 L6.8 11.6 L6.8 10.6 L7.0 9.6 L7.4 8.7 L8.0 7.8 L8.8 7.0 L9.7 6.4 L10.7 6.0 L11.8 5.7 L13.0 5.6 L14.2 5.8 L15.4 6.2 L16.4 6.8 L17.4 7.6 L18.2 8.6 L18.9 9.8 L19.3 11.0 L19.5 12.4 L19.4 13.8 L19.1 15.1 L18.5 16.5 L17.6 17.6 L16.6 18.7 L15.4 19.5 L14.0 20.1 L12.4 20.5 L10.9 20.5 L9.3 20.3 L7.8 19.8 L6.3 19.0 L5.1 17.9 L4.0 16.6 L3.2 15.1 L2.6 13.5"/></symbol></svg>
-<div id="geo"></div><div class="caustics"></div><div class="caustics b"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.29 7.36A9 9 0 0 1 11.84 3.00M19.87 7.64A9 9 0 0 1 19.87 16.36M11.84 21.00A9 9 0 0 1 4.29 16.64"/><circle cx="3.00" cy="12.00" r="2.2" fill="currentColor"/><circle cx="16.50" cy="4.21" r="2.2" fill="currentColor"/><circle cx="16.50" cy="19.79" r="2.2" fill="currentColor"/></symbol><symbol id="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.8 10.8 L12.0 10.6 L12.3 10.4 L12.7 10.4 L13.0 10.4 L13.4 10.5 L13.8 10.7 L14.2 11.0 L14.5 11.3 L14.7 11.8 L14.8 12.3 L14.9 12.9 L14.8 13.4 L14.6 14.0 L14.3 14.6 L13.9 15.1 L13.3 15.5 L12.7 15.8 L12.0 16.0 L11.2 16.1 L10.5 16.0 L9.7 15.8 L8.9 15.4 L8.3 14.9 L7.7 14.2 L7.2 13.4 L6.9 12.5 L6.8 11.6 L6.8 10.6 L7.0 9.6 L7.4 8.7 L8.0 7.8 L8.8 7.0 L9.7 6.4 L10.7 6.0 L11.8 5.7 L13.0 5.6 L14.2 5.8 L15.4 6.2 L16.4 6.8 L17.4 7.6 L18.2 8.6 L18.9 9.8 L19.3 11.0 L19.5 12.4 L19.4 13.8 L19.1 15.1 L18.5 16.5 L17.6 17.6 L16.6 18.7 L15.4 19.5 L14.0 20.1 L12.4 20.5 L10.9 20.5 L9.3 20.3 L7.8 19.8 L6.3 19.0 L5.1 17.9 L4.0 16.6 L3.2 15.1 L2.6 13.5"/></symbol><symbol id="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a7 7 0 0 1 14 0Z"/><path d="M9.4 12.6h.01M14.6 12.6h.01M8.4 8.6 6.8 5.8M15.6 8.6l1.6-2.8"/><path d="M5 19.5h14"/></symbol><symbol id="k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.2"/><path d="M19.6 12.0L22.3 12.0M17.4 17.4L19.3 19.3M12.0 19.6L12.0 22.3M6.6 17.4L4.7 19.3M4.4 12.0L1.7 12.0M6.6 6.6L4.7 4.7M12.0 4.4L12.0 1.7M17.4 6.6L19.3 4.7"/><path d="M10 8.8v6.4M10 12l3.8-3.2M11.7 11.2l2.5 4"/></symbol><symbol id="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol></svg>
+<div id="geo"></div>
 <header class="nav glass"><a class="logo" href="#top">KDE<b>mobile</b></a>
 <nav><a href="#download">Загрузки</a><a href="#features">Возможности</a><a href="#docs">Документация</a><a href="#faq">FAQ</a></nav>
 <button id="theme" aria-label="Сменить тему">☾</button></header>
@@ -119,7 +144,7 @@ section.pane{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-s
 <section class="hero">
   <div>
     <span class="badge reveal">Android 10+ · версия 1.7 · Windows MSI 0.2.12</span>
-    <h1 class="reveal">KDE <b>в кармане</b><br>и на рабочем столе</h1>
+    <h1 class="hl" aria-label="KDE в кармане и на рабочем столе"><span class="w" style="--i:0">KDE</span> <span class="w acc" style="--i:1">в</span> <span class="w acc" style="--i:2">кармане</span><br><span class="w" style="--i:3">и</span> <span class="w" style="--i:4">на</span> <span class="w" style="--i:5">рабочем</span> <span class="w" style="--i:6">столе</span></h1>
     <p class="sub reveal">Среда KDE Plasma на Android через PRoot и установщик для Windows. Без рекламы, с открытым кодом.</p>
     <div class="cta reveal">
       <a class="btn main" href="KDEmobile.apk" download>↓ Android · APK</a>
@@ -127,7 +152,7 @@ section.pane{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-s
     </div>
   </div>
   <div class="stage" id="stage"><div class="scene" id="scene">
-    <div class="slab glass"><div class="bar s"></div><div class="bar"></div><div class="tile"></div><div class="bar"></div><div class="bar s"></div></div>
+    <div class="slab glass"><div class="bar s"></div><div class="bar"></div><div class="tile"><svg class="lg on"><use href="#a"/></svg><svg class="lg"><use href="#k"/></svg><svg class="lg"><use href="#u"/></svg><svg class="lg"><use href="#d"/></svg><svg class="lg"><use href="#g"/></svg><span class="cap">Android</span></div><div class="bar"></div><div class="bar s"></div></div>
     <div class="float glass chip" style="--x:-90px;--y:70px;--z:110px">KDE Plasma</div>
     <div class="float lens" style="--x:150px;--y:160px;--z:150px;--d:-2s"></div>
     <div class="float lens sm" style="--x:-40px;--y:250px;--z:210px;--d:-3s"></div>
@@ -146,6 +171,7 @@ section.pane{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-s
     <article class="glass dl tilt reveal" id="dl-win"><span class="tag">для вашего устройства</span>
       <h3>Windows</h3><p>Установщик для Windows в формате MSI.</p>
       <span class="meta">PlasmaPocket-0.2.12.msi · v0.2.12</span>
+      <p class="warn-note">⚠ Проблемы с хранилищем GitHub. Загрузка может быть недоступна, попробуйте позже.</p>
       <a class="btn main" href="PlasmaPocket-0.2.12.msi" download>Скачать MSI</a></article>
   </div>
 </section>
@@ -314,11 +340,12 @@ document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navi
 
 /* ===== Летающие логотипы Ubuntu и Debian ===== */
 const lite=matchMedia('(pointer:coarse)').matches||innerWidth<860,geo=$('#geo'),defs=[
-{s:170,sym:'u',hu:18,z:80},{s:150,sym:'d',hu:338,z:140},{s:110,sym:'d',hu:338,z:-60},
-{s:96,sym:'u',hu:18,z:200},{s:70,sym:'u',hu:18,z:-150},{s:64,sym:'d',hu:338,z:40}].slice(0,lite?4:6),N=lite?5:8;
+{s:170,sym:'u',hu:18,z:80},{s:150,sym:'d',hu:350,z:140},{s:110,sym:'d',hu:350,z:-60},
+{s:96,sym:'u',hu:18,z:200},{s:70,sym:'u',hu:18,z:-150},{s:64,sym:'d',hu:350,z:40}].slice(0,lite?4:6);
 const shapes=defs.map(d=>{const sh=document.createElement('div');sh.className='shape';
+ const dp=d.s*.16,N=Math.max(6,Math.ceil(dp/(lite?2.2:1.4)));
  for(let i=0;i<N;i++){const t=i/(N-1),l=document.createElement('div');l.className='lay';
-  l.style.cssText=`width:${d.s}px;height:${d.s}px;margin:${-d.s/2}px 0 0 ${-d.s/2}px;transform:translateZ(${(t-.5)*d.s*.3}px);color:hsl(${d.hu} 70% ${i===N-1?68:26+t*18}%)`;
+  l.style.cssText=`width:${d.s}px;height:${d.s}px;margin:${-d.s/2}px 0 0 ${-d.s/2}px;transform:translateZ(${(t-.5)*dp}px);color:hsl(${d.hu} 76% ${i===N-1?53:19+t*12}%)`;
   l.innerHTML=`<svg viewBox="0 0 24 24"><use href="#${d.sym}"/></svg>`;sh.appendChild(l)}
  geo.appendChild(sh);return sh});
 const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -339,10 +366,61 @@ const geoTick=t=>{const max=document.documentElement.scrollHeight-H,tgt=max>0?sc
  const fs=cur*(K-1),a=Math.min(K-2,Math.floor(fs)),f=fs-a,e=f*f*(3-2*f);
  geo.style.perspectiveOrigin=`${50+cx*30}% ${50+cy*30}%`;
  shapes.forEach((sh,i)=>{const A=pos[a][i],B=pos[a+1][i],d=defs[i],x=A.x+(B.x-A.x)*e,y=A.y+(B.y-A.y)*e+Math.sin(t/2200+i)*8;
-  sh.style.transform=`translate3d(${x}px,${y}px,${d.z}px) scale(${k}) rotateX(${Math.sin(cur*6+i)*18+Math.sin(t/2600+i)*8}deg) rotateY(${Math.sin(cur*5+i*1.3)*55+Math.sin(t/2000+i)*12+lag*500}deg) rotateZ(${Math.sin(cur*4+i)*10}deg)`})};
+  sh.style.transform=`translate3d(${x}px,${y}px,${d.z}px) scale(${k}) rotateX(${Math.sin(cur*6+i)*10+Math.sin(t/2600+i)*4}deg) rotateY(${Math.sin(cur*5+i*1.3)*28+Math.sin(t/2000+i)*6+Math.max(-10,Math.min(10,lag*500))}deg) rotateZ(${Math.sin(cur*4+i)*6}deg)`})};
 let run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden});
 (function loop(t){if(run){if(scrollY<innerHeight*1.3)heroTick(t);geoTick(t)}requestAnimationFrame(loop)})(0);
 document.querySelectorAll('.btn').forEach(b=>b.insertAdjacentHTML('beforeend','<i class="ring"></i>'));
+const lg=[...document.querySelectorAll('.tile .lg')],cap=$('.tile .cap'),names=['Android','KDE','Ubuntu','Debian','GitHub'];let li=0;
+setInterval(()=>{if(document.hidden||scrollY>innerHeight*1.3)return;li=(li+1)%lg.length;lg.forEach((e,j)=>e.classList.toggle('on',j===li));cap.textContent=names[li]},2300);
+/* ===== Плавная прокрутка колесом мыши (на компьютере) ===== */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let tg=scrollY,cu=scrollY,on=0;const max=()=>document.documentElement.scrollHeight-innerHeight;
+ const step=()=>{cu+=(tg-cu)*.1;if(Math.abs(tg-cu)<.5){cu=tg;on=0}else on=requestAnimationFrame(step);scrollTo({top:cu,behavior:'instant'})};
+ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)<40)return;
+  e.preventDefault();if(!on)tg=cu=scrollY;
+  tg=Math.max(0,Math.min(max(),tg+e.deltaY*(e.deltaMode===1?32:1)));if(!on)on=requestAnimationFrame(step)},{passive:false});
+ addEventListener('scroll',()=>{if(!on)tg=cu=scrollY},{passive:true});
+}
+/* ===== Плавный свет от курсора во всех разделах ===== */
+if(matchMedia('(hover:hover)').matches){
+ const P=[...document.querySelectorAll('.pane')].map(p=>({p,els:[...p.querySelectorAll('.glass,.panels')],lit:0,x:0,y:0,on:0}));
+ let tx=0,ty=0,hot=null,seen=0,raf=0,n=0;
+ const find=el=>{const p=el&&el.closest&&el.closest('.pane');return p?P.find(o=>o.p===p):null};
+ const tick=()=>{n++;
+  if(seen&&n%8===0)hot=find(document.elementFromPoint(tx,ty));
+  let busy=!!hot;
+  P.forEach(o=>{const goal=o===hot?1:0;
+   if(!o.on&&!goal)return;
+   if(goal&&o.lit<.02){o.x=tx;o.y=ty}
+   o.lit+=(goal-o.lit)*.09;o.x+=(tx-o.x)*.16;o.y+=(ty-o.y)*.16;
+   if(!goal&&o.lit<.01){o.lit=0;o.on=0;o.p.style.setProperty('--lit',0);return}
+   o.on=1;busy=true;
+   const z=o.p.getBoundingClientRect();
+   o.p.style.setProperty('--lit',o.lit.toFixed(3));o.p.style.setProperty('--sx',o.x-z.left+'px');o.p.style.setProperty('--sy',o.y-z.top+'px');
+   o.els.forEach(c=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',o.x-r.left+'px');c.style.setProperty('--my',o.y-r.top+'px')})});
+  raf=busy?requestAnimationFrame(tick):0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;seen=1;hot=find(e.target);kick()},{passive:true});
+ addEventListener('scroll',kick,{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{seen=0;hot=null;kick()});
+}
+/* ===== Liquid Glass: преломление по краям + лёгкая хроматическая аберрация (Chrome/Edge на ПК) ===== */
+{const els=[...document.querySelectorAll('.nav,.slab,.chip,.lens,#theme')];
+ els.forEach(e=>e.classList.add('lq'));
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&window.CSS&&CSS.supports('backdrop-filter','url(#a) blur(1px)')){
+  const NS='http://www.w3.org/2000/svg',host=document.createElementNS(NS,'svg');
+  host.setAttribute('width','0');host.setAttribute('height','0');host.style.position='absolute';document.body.appendChild(host);
+  const M=['1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0'];
+  els.forEach((el,n)=>{const fid='lq'+n,f=document.createElementNS(NS,'filter');f.id=fid;host.appendChild(f);
+   const build=()=>{const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;
+    const b=Math.min(w,h)*.3,fx=(b/w).toFixed(3),fy=(b/h).toFixed(3),r=el.classList.contains('lens')?36:46;
+    const map=`<svg xmlns="${NS}" width="${w}" height="${h}"><defs><linearGradient id="x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="rgb(40,0,0)"/><stop offset="${fx}" stop-color="rgb(128,0,0)"/><stop offset="${1-fx}" stop-color="rgb(128,0,0)"/><stop offset="1" stop-color="rgb(216,0,0)"/></linearGradient><linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(0,40,0)"/><stop offset="${fy}" stop-color="rgb(0,128,0)"/><stop offset="${1-fy}" stop-color="rgb(0,128,0)"/><stop offset="1" stop-color="rgb(0,216,0)"/></linearGradient></defs><rect width="100%" height="100%" fill="#000"/><rect width="100%" height="100%" fill="url(#x)" style="mix-blend-mode:screen"/><rect width="100%" height="100%" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`;
+    for(const [k,v] of Object.entries({filterUnits:'userSpaceOnUse',x:0,y:0,width:w,height:h,'color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+    f.innerHTML=`<feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>`
+     +M.map((m,i)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${r-i*5}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="matrix" values="${m}" result="c${i}"/>`).join('')
+     +'<feBlend in="c0" in2="c1" mode="screen" result="rg"/><feBlend in="rg" in2="c2" mode="screen"/>';
+    const v=`url(#${fid}) blur(1.5px) saturate(1.5) brightness(1.06)`;el.style.backdropFilter=v;el.style.webkitBackdropFilter=v};
+   build();if(window.ResizeObserver)new ResizeObserver(build).observe(el)})}}
 $('#year').textContent=new Date().getFullYear();
 })();
 </script>
